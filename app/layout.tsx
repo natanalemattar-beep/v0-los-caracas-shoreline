@@ -9,7 +9,10 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] });
 const _playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-serif" });
 
 export const metadata: Metadata = {
-  title: 'Los Caracas Shoreline - All-Inclusive Vacation Packages',
+  title: {
+    default: 'Home | Los Caracas Shoreline - All-Inclusive Vacation Packages',
+    template: '%s | Los Caracas Shoreline',
+  },
   description: 'Experience an unforgettable all-inclusive escape at Los Caracas Shoreline. Perfect for groups. Where the river runs to the reef.',
   keywords: 'vacation, resort, all-inclusive, group travel, Caribbean, Los Caracas Shoreline',
   generator: 'v0.app',
