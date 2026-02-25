@@ -109,10 +109,10 @@ export function PricingSection() {
 
                   <Button
                     onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                    className={`w-full rounded-lg font-light py-2 text-xs tracking-wide uppercase transition-all duration-300 transform ${
+                    className={`w-full rounded-lg font-light py-2.5 text-xs tracking-widest uppercase transition-all duration-300 transform ${
                       tier.highlight
-                        ? 'bg-gradient-to-r from-accent/90 to-accent/70 hover:from-accent hover:to-accent/80 hover:shadow-lg text-white hover:scale-105 border border-white/20 backdrop-blur-md'
-                        : 'border border-foreground/20 text-foreground hover:bg-foreground/10 hover:shadow-md hover:scale-105'
+                        ? 'bg-gradient-to-r from-accent/90 to-accent/70 hover:from-accent hover:to-accent/80 hover:shadow-xl text-white hover:scale-105 active:scale-95 border border-white/25 backdrop-blur-md'
+                        : 'border border-foreground/25 text-foreground hover:bg-foreground/10 hover:shadow-md hover:scale-105 active:scale-95'
                     }`}
                   >
                     Reserve Now

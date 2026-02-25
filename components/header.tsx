@@ -63,7 +63,7 @@ export function Header() {
             <ThemeToggle />
             <button
               onClick={() => scrollToSection('contact')}
-              className="px-6 py-2 bg-gradient-to-r from-accent/80 to-accent/60 backdrop-blur-md border border-white/20 text-white rounded-sm hover:from-accent hover:to-accent/80 hover:shadow-lg transition-all duration-300 font-light text-xs tracking-wide uppercase transform hover:scale-105"
+              className="px-7 py-2.5 bg-gradient-to-r from-accent/85 to-accent/65 backdrop-blur-md border border-white/25 text-white rounded-lg hover:from-accent hover:to-accent/80 hover:shadow-xl transition-all duration-300 font-light text-xs tracking-widest uppercase transform hover:scale-105 active:scale-95"
             >
               Reserve
             </button>
@@ -103,7 +103,7 @@ export function Header() {
             <div className="mt-4 px-4">
               <button
                 onClick={() => scrollToSection('contact')}
-                className="w-full px-6 py-2 bg-gradient-to-r from-accent/90 to-accent/70 backdrop-blur-md border border-white/20 text-white rounded-sm hover:from-accent hover:to-accent/80 hover:shadow-lg transition-all font-light text-xs tracking-wide uppercase transform hover:scale-105"
+                className="w-full px-6 py-3 bg-gradient-to-r from-accent/85 to-accent/65 backdrop-blur-md border border-white/25 text-white rounded-lg hover:from-accent hover:to-accent/80 hover:shadow-xl transition-all font-light text-xs tracking-widest uppercase transform hover:scale-105 active:scale-95"
               >
                 Reserve
               </button>

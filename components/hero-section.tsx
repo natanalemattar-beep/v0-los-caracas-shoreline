@@ -45,7 +45,7 @@ export function HeroSection() {
             <div className={`pt-4 flex flex-col sm:flex-row gap-4 items-start sm:items-center transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
               <Button
                 size="lg"
-                className="bg-gradient-to-r from-accent/90 to-accent/70 backdrop-blur-md border border-white/20 text-white hover:from-accent hover:to-accent/80 hover:shadow-lg font-semibold px-8 py-3 rounded-sm transition-all duration-300 transform hover:scale-105"
+                className="bg-gradient-to-r from-accent/90 to-accent/70 backdrop-blur-md border border-white/25 text-white hover:from-accent hover:to-accent/80 hover:shadow-xl font-semibold px-8 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 active:scale-95"
                 onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Reserve Your Stay
@@ -53,7 +53,7 @@ export function HeroSection() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border border-foreground/20 text-foreground hover:bg-foreground/10 backdrop-blur-sm px-8 py-3 rounded-sm font-semibold transition-all duration-300 transform hover:scale-105"
+                className="border border-foreground/30 text-foreground hover:bg-white/10 backdrop-blur-sm px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 active:scale-95"
                 onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Explore

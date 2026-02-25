@@ -108,9 +108,9 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="bg-secondary/50 rounded-sm p-6 border border-accent/20">
+            <div className="bg-white/5 backdrop-blur-sm rounded-lg p-6 border border-white/10 hover:bg-white/10 hover:border-white/15 transition-all duration-300">
               <p className="text-muted-foreground/80 text-sm font-light">
-                <span className="font-serif">Tip:</span> Groups typically book 2-3 months in advance for optimal date selection.
+                <span className="font-serif text-accent">Tip:</span> Groups typically book 2-3 months in advance for optimal date selection.
               </p>
             </div>
           </div>
@@ -216,7 +216,7 @@ export function ContactSection() {
 
                 <Button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-accent/90 to-accent/70 hover:from-accent hover:to-accent/80 hover:shadow-lg text-white font-light py-2 rounded-lg mt-6 text-xs tracking-wide uppercase backdrop-blur-md border border-white/20 transform hover:scale-105 transition-all duration-300"
+                  className="w-full bg-gradient-to-r from-accent/90 to-accent/70 hover:from-accent hover:to-accent/80 hover:shadow-xl text-white font-light py-2.5 rounded-lg mt-6 text-xs tracking-widest uppercase backdrop-blur-md border border-white/25 transform hover:scale-105 active:scale-95 transition-all duration-300"
                 >
                   Send Inquiry
                 </Button>
