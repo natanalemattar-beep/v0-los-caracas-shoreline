@@ -2,8 +2,14 @@
 
 import { Button } from '@/components/ui/button'
 import Image from 'next/image'
+import { useEffect, useState } from 'react'
 
 export function HeroSection() {
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    setIsVisible(true)
+  }, [])
   return (
     <section className="relative w-full min-h-screen bg-gradient-to-br from-background via-background to-secondary/30 overflow-hidden pt-24 pb-20">
       {/* Background Image - Right side */}
@@ -24,22 +30,22 @@ export function HeroSection() {
         <div className="max-w-3xl mx-0">
           <div className="space-y-6">
             <div className="space-y-3">
-              <p className="text-xs sm:text-sm font-light tracking-widest uppercase text-muted-foreground/70">
+              <p className={`text-xs sm:text-sm font-light tracking-widest uppercase text-muted-foreground/70 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
                 Discover Paradise
               </p>
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-serif text-foreground text-balance leading-tight">
+              <h1 className={`text-5xl sm:text-6xl lg:text-7xl font-serif text-foreground text-balance leading-tight transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
                 Where the River Runs to the Reef
               </h1>
             </div>
 
-            <p className="text-base sm:text-lg text-muted-foreground/85 max-w-2xl font-light leading-relaxed">
+            <p className={`text-base sm:text-lg text-muted-foreground/85 max-w-2xl font-light leading-relaxed transition-all duration-1000 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
               An all-inclusive sanctuary designed for transformative moments and cherished memories. Experience Caribbean luxury reimagined.
             </p>
 
-            <div className="pt-4 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+            <div className={`pt-4 flex flex-col sm:flex-row gap-4 items-start sm:items-center transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
               <Button
                 size="lg"
-                className="bg-gradient-to-r from-accent to-accent/80 text-white hover:shadow-lg font-semibold px-8 py-3 rounded-sm transition-all duration-300"
+                className="bg-gradient-to-r from-accent/90 to-accent/70 backdrop-blur-md border border-white/20 text-white hover:from-accent hover:to-accent/80 hover:shadow-lg font-semibold px-8 py-3 rounded-sm transition-all duration-300 transform hover:scale-105"
                 onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Reserve Your Stay
@@ -47,7 +53,7 @@ export function HeroSection() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border border-foreground/20 text-foreground hover:bg-foreground/5 px-8 py-3 rounded-sm font-semibold transition-all duration-300"
+                className="border border-foreground/20 text-foreground hover:bg-foreground/10 backdrop-blur-sm px-8 py-3 rounded-sm font-semibold transition-all duration-300 transform hover:scale-105"
                 onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Explore

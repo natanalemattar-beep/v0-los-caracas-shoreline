@@ -1,8 +1,28 @@
 'use client'
 
 import Image from 'next/image'
+import { useEffect, useState } from 'react'
 
 export function FacilitiesSection() {
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    const element = document.getElementById('facilities')
+    if (element) observer.observe(element)
+
+    return () => {
+      if (element) observer.unobserve(element)
+    }
+  }, [])
   const facilities = [
     {
       title: 'Turquoise Pools',
@@ -41,18 +61,24 @@ export function FacilitiesSection() {
           {facilities.map((facility, index) => (
             <div
               key={index}
-              className="group flex flex-col hover:opacity-75 transition-opacity duration-500"
+              className={`group flex flex-col transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+              style={{
+                transitionDelay: isVisible ? `${index * 150}ms` : '0ms'
+              }}
             >
-              <div className="relative h-80 w-full overflow-hidden rounded-sm mb-6">
+              <div className="relative h-80 w-full overflow-hidden rounded-lg mb-6 group-hover:shadow-xl transition-all duration-500">
                 <Image
                   src={facility.image}
                   alt={facility.title}
                   fill
-                  className="object-cover group-hover:scale-102 transition-transform duration-700"
+                  className="object-cover group-hover:scale-110 transition-transform duration-700"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               </div>
-              <h3 className="text-xl font-serif text-foreground mb-3">{facility.title}</h3>
-              <p className="text-sm text-muted-foreground/75 font-light leading-relaxed">{facility.description}</p>
+              <div className="bg-white/10 backdrop-blur-md border border-white/10 rounded-lg p-6 group-hover:bg-white/15 group-hover:border-white/20 transition-all duration-500">
+                <h3 className="text-xl font-serif text-foreground mb-3 group-hover:text-accent transition-colors duration-300">{facility.title}</h3>
+                <p className="text-sm text-muted-foreground/75 font-light leading-relaxed">{facility.description}</p>
+              </div>
             </div>
           ))}
         </div>

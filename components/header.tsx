@@ -26,19 +26,22 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border/40">
+    <header className="sticky top-0 z-50 bg-gradient-to-b from-background/80 to-background/60 backdrop-blur-lg border-b border-white/10 shadow-sm">
       <nav className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="#" className="flex-shrink-0 flex items-center gap-2">
+          <Link href="#" className="flex-shrink-0 flex items-center gap-3 group">
             <Image
               src="/logo.png"
               alt="Los Caracas Shoreline"
               width={40}
               height={40}
-              className="h-10 w-auto"
+              className="h-10 w-auto transition-transform duration-300 group-hover:scale-110"
             />
-            <span className="text-sm font-light text-foreground hidden sm:inline tracking-wide">Los Caracas</span>
+            <div className="hidden sm:block">
+              <div className="text-sm font-light text-foreground tracking-wide leading-tight">Los Caracas Shoreline</div>
+              <div className="text-xs font-light text-muted-foreground/60 tracking-widest">Where the river runs to the reef</div>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
@@ -47,9 +50,10 @@ export function Header() {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-xs font-light text-muted-foreground hover:text-foreground transition-colors duration-200 tracking-wide uppercase"
+                className="text-xs font-light text-muted-foreground hover:text-foreground transition-all duration-300 tracking-wide uppercase relative group"
               >
                 {item.label}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300"></span>
               </button>
             ))}
           </div>
@@ -59,7 +63,7 @@ export function Header() {
             <ThemeToggle />
             <button
               onClick={() => scrollToSection('contact')}
-              className="px-6 py-2 bg-gradient-to-r from-accent to-accent/80 text-white rounded-sm hover:shadow-md transition-all duration-200 font-light text-xs tracking-wide uppercase"
+              className="px-6 py-2 bg-gradient-to-r from-accent/80 to-accent/60 backdrop-blur-md border border-white/20 text-white rounded-sm hover:from-accent hover:to-accent/80 hover:shadow-lg transition-all duration-300 font-light text-xs tracking-wide uppercase transform hover:scale-105"
             >
               Reserve
             </button>
@@ -96,7 +100,7 @@ export function Header() {
             <div className="mt-4 px-4">
               <button
                 onClick={() => scrollToSection('contact')}
-                className="w-full px-6 py-2 bg-gradient-to-r from-accent to-accent/80 text-white rounded-sm hover:shadow-md transition-all font-light text-xs tracking-wide uppercase"
+                className="w-full px-6 py-2 bg-gradient-to-r from-accent/80 to-accent/60 backdrop-blur-md border border-white/20 text-white rounded-sm hover:from-accent hover:to-accent/80 hover:shadow-lg transition-all font-light text-xs tracking-wide uppercase transform hover:scale-105"
               >
                 Reserve
               </button>
