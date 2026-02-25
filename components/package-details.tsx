@@ -2,8 +2,28 @@
 
 import { Card } from '@/components/ui/card'
 import { CheckCircle2 } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
 export function PackageDetails() {
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    const element = document.getElementById('package')
+    if (element) observer.observe(element)
+
+    return () => {
+      if (element) observer.unobserve(element)
+    }
+  }, [])
   const features = [
     'Premium lodging in adjacent cabins',
     'Full board regimen (Breakfasts, Lunches, Dinners & Snacks)',
@@ -22,7 +42,7 @@ export function PackageDetails() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Left side - Features */}
-          <div className="space-y-10">
+          <div className={`space-y-10 transition-all duration-700 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
             <div className="space-y-3">
               <p className="text-xs font-light tracking-widest uppercase text-muted-foreground/60">Premium Package</p>
               <h2 className="text-4xl md:text-5xl font-serif text-foreground">Everything Included</h2>
@@ -44,11 +64,11 @@ export function PackageDetails() {
           </div>
 
           {/* Right side - Image */}
-          <div className="relative h-full min-h-80 rounded-sm overflow-hidden shadow-sm">
+          <div className={`relative h-full min-h-80 rounded-lg overflow-hidden shadow-lg transition-all duration-700 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}>
             <img
               src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG-20260223-WA0011-Oy2pqokiSeyabfBYSCpZ1uQGOIqhPb.jpg"
               alt="All-Inclusive Package"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
             />
           </div>
         </div>

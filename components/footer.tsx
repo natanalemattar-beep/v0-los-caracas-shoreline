@@ -3,8 +3,15 @@ import Link from 'next/link';
 import { Mail, Phone, MapPin } from 'lucide-react';
 
 export function Footer() {
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id)
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+
   return (
-    <footer className="bg-gradient-to-b from-background to-secondary/40 border-t border-border/40">
+    <footer className="bg-gradient-to-b from-background to-secondary/40 border-t border-white/10 backdrop-blur-md">
       <div className="max-w-6xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           {/* Brand Section */}
@@ -32,24 +39,24 @@ export function Footer() {
             <h3 className="text-xs font-light text-foreground mb-4 tracking-widest uppercase">Quick Links</h3>
             <ul className="space-y-2">
               <li>
-                <a href="#facilities" className="text-xs text-muted-foreground/70 hover:text-accent transition-colors font-light">
+                <button onClick={() => scrollToSection('facilities')} className="text-xs text-muted-foreground/70 hover:text-accent transition-colors font-light cursor-pointer">
                   Facilities
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#package" className="text-xs text-muted-foreground/70 hover:text-accent transition-colors font-light">
+                <button onClick={() => scrollToSection('package')} className="text-xs text-muted-foreground/70 hover:text-accent transition-colors font-light cursor-pointer">
                   Packages
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#itinerary" className="text-xs text-muted-foreground/70 hover:text-accent transition-colors font-light">
+                <button onClick={() => scrollToSection('itinerary')} className="text-xs text-muted-foreground/70 hover:text-accent transition-colors font-light cursor-pointer">
                   Itinerary
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#pricing" className="text-xs text-muted-foreground/70 hover:text-accent transition-colors font-light">
+                <button onClick={() => scrollToSection('pricing')} className="text-xs text-muted-foreground/70 hover:text-accent transition-colors font-light cursor-pointer">
                   Pricing
-                </a>
+                </button>
               </li>
             </ul>
           </div>

@@ -2,8 +2,28 @@
 
 import { Card } from '@/components/ui/card'
 import { Clock, MapPin } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
 export function ItinerarySection() {
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    const element = document.getElementById('itinerary')
+    if (element) observer.observe(element)
+
+    return () => {
+      if (element) observer.unobserve(element)
+    }
+  }, [])
   const day1Activities = [
     { time: '10:00 AM', activity: 'Arrival at Ciudad Vacacional Los Caracas', location: 'Check-in' },
     { time: '10:30 AM', activity: 'Transfer to Beach and River Area', location: 'Beachfront' },
@@ -27,18 +47,18 @@ export function ItinerarySection() {
     { time: '3:00 PM', activity: 'Return Transportation & Souvenir Distribution', location: 'Transport' }
   ]
 
-  const ActivityCard = ({ activity }: { activity: (typeof day1Activities)[0] }) => (
-    <div className="flex gap-6 pb-6 relative">
+  const ActivityCard = ({ activity, index }: { activity: (typeof day1Activities)[0]; index: number }) => (
+    <div className={`flex gap-6 pb-6 relative transition-all duration-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`} style={{ transitionDelay: isVisible ? `${index * 50}ms` : '0ms' }}>
       <div className="flex flex-col items-center">
-        <div className="w-8 h-8 rounded-full border-1.5 border-accent flex items-center justify-center flex-shrink-0 bg-background">
+        <div className="w-8 h-8 rounded-full border-1.5 border-accent flex items-center justify-center flex-shrink-0 bg-background hover:bg-accent/10 hover:scale-110 transition-all duration-300">
           <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
         </div>
         <div className="w-px h-14 bg-border/40 my-2"></div>
       </div>
-      <div className="pb-2 flex-1 pt-0.5">
+      <div className="pb-2 flex-1 pt-0.5 group cursor-default hover:bg-white/5 rounded-lg p-3 transition-all duration-300">
         <p className="font-light text-muted-foreground/60 text-xs uppercase tracking-widest">{activity.time}</p>
-        <h4 className="text-sm font-serif text-foreground mt-2">{activity.activity}</h4>
-        <div className="flex items-center gap-2 mt-2 text-muted-foreground/50">
+        <h4 className="text-sm font-serif text-foreground mt-2 group-hover:text-accent transition-colors duration-300">{activity.activity}</h4>
+        <div className="flex items-center gap-2 mt-2 text-muted-foreground/50 group-hover:text-muted-foreground transition-colors duration-300">
           <MapPin className="w-3 h-3" />
           <span className="text-xs font-light">{activity.location}</span>
         </div>
@@ -65,7 +85,7 @@ export function ItinerarySection() {
             </h3>
             <div className="space-y-1">
               {day1Activities.map((activity, index) => (
-                <ActivityCard key={index} activity={activity} />
+                <ActivityCard key={index} activity={activity} index={index} />
               ))}
             </div>
           </div>
@@ -80,7 +100,7 @@ export function ItinerarySection() {
             </h3>
             <div className="space-y-1">
               {day2Activities.map((activity, index) => (
-                <ActivityCard key={index} activity={activity} />
+                <ActivityCard key={index} activity={activity} index={index} />
               ))}
             </div>
           </div>

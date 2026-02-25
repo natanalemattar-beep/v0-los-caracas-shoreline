@@ -30,17 +30,17 @@ export function Header() {
       <nav className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="#" className="flex-shrink-0 flex items-center gap-3 group">
+          <Link href="#" className="flex-shrink-0 flex items-center gap-2 sm:gap-3 group min-w-0">
             <Image
               src="/logo.png"
               alt="Los Caracas Shoreline"
               width={40}
               height={40}
-              className="h-10 w-auto transition-transform duration-300 group-hover:scale-110"
+              className="h-10 w-auto transition-transform duration-300 group-hover:scale-110 flex-shrink-0"
             />
-            <div className="hidden sm:block">
-              <div className="text-sm font-light text-foreground tracking-wide leading-tight">Los Caracas Shoreline</div>
-              <div className="text-xs font-light text-muted-foreground/60 tracking-widest">Where the river runs to the reef</div>
+            <div className="block truncate">
+              <div className="text-xs sm:text-sm font-light text-foreground tracking-wide leading-tight">Los Caracas Shoreline</div>
+              <div className="text-[10px] sm:text-xs font-light text-muted-foreground/60 tracking-widest hidden sm:block">Where the river runs to the reef</div>
             </div>
           </Link>
 
@@ -85,13 +85,16 @@ export function Header() {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden pb-4 border-t border-border/40">
+          <div className="md:hidden pb-4 border-t border-white/10 bg-gradient-to-b from-background/80 to-background/60 backdrop-blur-md animate-fade-in">
             <div className="space-y-1 mt-4">
-              {navItems.map((item) => (
+              {navItems.map((item, idx) => (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="block w-full text-left px-4 py-2 rounded-sm text-xs font-light text-muted-foreground hover:text-foreground hover:bg-secondary/30 transition-colors tracking-wide uppercase"
+                  className="block w-full text-left px-4 py-2 rounded-sm text-xs font-light text-muted-foreground hover:text-foreground hover:bg-white/5 transition-all duration-300 tracking-wide uppercase"
+                  style={{
+                    animation: `fadeInDown 0.3s ease-out ${idx * 50}ms backwards`
+                  }}
                 >
                   {item.label}
                 </button>
@@ -100,7 +103,7 @@ export function Header() {
             <div className="mt-4 px-4">
               <button
                 onClick={() => scrollToSection('contact')}
-                className="w-full px-6 py-2 bg-gradient-to-r from-accent/80 to-accent/60 backdrop-blur-md border border-white/20 text-white rounded-sm hover:from-accent hover:to-accent/80 hover:shadow-lg transition-all font-light text-xs tracking-wide uppercase transform hover:scale-105"
+                className="w-full px-6 py-2 bg-gradient-to-r from-accent/90 to-accent/70 backdrop-blur-md border border-white/20 text-white rounded-sm hover:from-accent hover:to-accent/80 hover:shadow-lg transition-all font-light text-xs tracking-wide uppercase transform hover:scale-105"
               >
                 Reserve
               </button>

@@ -3,8 +3,28 @@
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Users, Baby, Gift } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
 export function PricingSection() {
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    const element = document.getElementById('pricing')
+    if (element) observer.observe(element)
+
+    return () => {
+      if (element) observer.unobserve(element)
+    }
+  }, [])
   const pricingTiers = [
     {
       icon: Users,
@@ -52,11 +72,14 @@ export function PricingSection() {
             return (
               <Card
                 key={index}
-                className={`relative overflow-hidden transition-all duration-500 rounded-sm border ${
+                className={`relative overflow-hidden transition-all duration-700 rounded-lg border ${
                   tier.highlight
-                    ? 'border-accent bg-secondary/40 ring-1 ring-accent/50 md:scale-105'
-                    : 'border-border/40 hover:border-accent/30 hover:shadow-sm'
-                }`}
+                    ? 'bg-white/10 backdrop-blur-md border-white/30 ring-2 ring-accent/50 md:scale-105 shadow-lg'
+                    : 'bg-white/5 backdrop-blur-sm border-white/10 hover:bg-white/15 hover:border-white/20 hover:shadow-lg'
+                } ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+                style={{
+                  transitionDelay: isVisible ? `${index * 100}ms` : '0ms'
+                }}
               >
                 {tier.highlight && (
                   <div className="absolute top-4 right-4 bg-gradient-to-r from-accent to-accent/80 text-white px-3 py-1 rounded-sm text-xs font-light tracking-widest uppercase">
@@ -85,10 +108,11 @@ export function PricingSection() {
                   </ul>
 
                   <Button
-                    className={`w-full rounded-sm font-light py-2 text-xs tracking-wide uppercase transition-all duration-300 ${
+                    onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                    className={`w-full rounded-lg font-light py-2 text-xs tracking-wide uppercase transition-all duration-300 transform ${
                       tier.highlight
-                        ? 'bg-gradient-to-r from-accent to-accent/80 hover:shadow-md text-white'
-                        : 'border border-foreground/20 text-foreground hover:bg-foreground/5'
+                        ? 'bg-gradient-to-r from-accent/90 to-accent/70 hover:from-accent hover:to-accent/80 hover:shadow-lg text-white hover:scale-105 border border-white/20 backdrop-blur-md'
+                        : 'border border-foreground/20 text-foreground hover:bg-foreground/10 hover:shadow-md hover:scale-105'
                     }`}
                   >
                     Reserve Now
@@ -100,7 +124,7 @@ export function PricingSection() {
         </div>
 
         {/* Important Info */}
-        <div className="bg-secondary/30 rounded-sm p-10 lg:p-12 border border-border/40">
+        <div className="bg-white/10 backdrop-blur-md rounded-lg p-10 lg:p-12 border border-white/20 hover:bg-white/15 hover:border-white/30 transition-all duration-300">
           <h3 className="text-lg font-serif text-foreground mb-8">Key Details</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="space-y-2">

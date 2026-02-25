@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Card } from '@/components/ui/card'
 import { Mail, Phone, MapPin } from 'lucide-react'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 export function ContactSection() {
   const [formData, setFormData] = useState({
@@ -16,20 +16,41 @@ export function ContactSection() {
     groupSize: '',
     message: ''
   })
+  const [isVisible, setIsVisible] = useState(false)
+  const [submitSuccess, setSubmitSuccess] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    const element = document.getElementById('contact')
+    if (element) observer.observe(element)
+
+    return () => {
+      if (element) observer.unobserve(element)
+    }
+  }, [])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Form submitted:', formData)
-    // Here you would typically send this to your backend
-    alert('Thank you for your interest! We will contact you soon.')
-    setFormData({
-      firstName: '',
-      lastName: '',
-      email: '',
-      phone: '',
-      groupSize: '',
-      message: ''
-    })
+    setSubmitSuccess(true)
+    setTimeout(() => {
+      setFormData({
+        firstName: '',
+        lastName: '',
+        email: '',
+        phone: '',
+        groupSize: '',
+        message: ''
+      })
+      setSubmitSuccess(false)
+    }, 3000)
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -45,7 +66,7 @@ export function ContactSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           {/* Left side - Info */}
-          <div className="space-y-12">
+          <div className={`space-y-12 transition-all duration-700 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
             <div>
               <p className="text-xs font-light tracking-widest uppercase text-muted-foreground/60 mb-4">Contact</p>
               <h2 className="text-4xl md:text-5xl font-serif text-foreground mb-4">Ready to Reserve?</h2>
@@ -95,8 +116,13 @@ export function ContactSection() {
           </div>
 
           {/* Right side - Form */}
-          <div>
-            <Card className="bg-background border-border/40 p-8 rounded-sm">
+          <div className={`transition-all duration-700 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}>
+            <Card className="bg-white/10 backdrop-blur-md border-white/20 p-8 rounded-lg hover:bg-white/15 hover:border-white/30 transition-all duration-300">
+              {submitSuccess && (
+                <div className="mb-4 p-4 bg-accent/20 border border-accent/30 rounded-lg animate-fade-in">
+                  <p className="text-sm text-accent font-light">Thank you! We will contact you soon.</p>
+                </div>
+              )}
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
@@ -109,7 +135,7 @@ export function ContactSection() {
                       value={formData.firstName}
                       onChange={handleChange}
                       required
-                      className="bg-secondary/30 border-border/40 text-foreground placeholder:text-muted-foreground/50 rounded-sm"
+                      className="bg-white/5 backdrop-blur-sm border-white/10 text-foreground placeholder:text-muted-foreground/50 rounded-lg focus:bg-white/10 focus:border-white/20 transition-all duration-300"
                       placeholder="John"
                     />
                   </div>
@@ -123,7 +149,7 @@ export function ContactSection() {
                       value={formData.lastName}
                       onChange={handleChange}
                       required
-                      className="bg-secondary/30 border-border/40 text-foreground placeholder:text-muted-foreground/50 rounded-sm"
+                      className="bg-white/5 backdrop-blur-sm border-white/10 text-foreground placeholder:text-muted-foreground/50 rounded-lg focus:bg-white/10 focus:border-white/20 transition-all duration-300"
                       placeholder="Doe"
                     />
                   </div>
@@ -140,7 +166,7 @@ export function ContactSection() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="bg-secondary/30 border-border/40 text-foreground placeholder:text-muted-foreground/50 rounded-sm"
+                    className="bg-white/5 backdrop-blur-sm border-white/10 text-foreground placeholder:text-muted-foreground/50 rounded-lg focus:bg-white/10 focus:border-white/20 transition-all duration-300"
                     placeholder="john@example.com"
                   />
                 </div>
@@ -155,7 +181,7 @@ export function ContactSection() {
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      className="bg-secondary/30 border-border/40 text-foreground placeholder:text-muted-foreground/50 rounded-sm"
+                      className="bg-white/5 backdrop-blur-sm border-white/10 text-foreground placeholder:text-muted-foreground/50 rounded-lg focus:bg-white/10 focus:border-white/20 transition-all duration-300"
                       placeholder="+57 ..."
                     />
                   </div>
@@ -168,7 +194,7 @@ export function ContactSection() {
                       name="groupSize"
                       value={formData.groupSize}
                       onChange={handleChange}
-                      className="bg-secondary/30 border-border/40 text-foreground placeholder:text-muted-foreground/50 rounded-sm"
+                      className="bg-white/5 backdrop-blur-sm border-white/10 text-foreground placeholder:text-muted-foreground/50 rounded-lg focus:bg-white/10 focus:border-white/20 transition-all duration-300"
                       placeholder="40+"
                     />
                   </div>
@@ -183,14 +209,14 @@ export function ContactSection() {
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
-                    className="bg-secondary/30 border-border/40 text-foreground placeholder:text-muted-foreground/50 min-h-28 rounded-sm"
+                    className="bg-white/5 backdrop-blur-sm border-white/10 text-foreground placeholder:text-muted-foreground/50 min-h-28 rounded-lg focus:bg-white/10 focus:border-white/20 transition-all duration-300"
                     placeholder="Tell us about your group and any special requests..."
                   />
                 </div>
 
                 <Button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-accent to-accent/80 hover:shadow-md text-white font-light py-2 rounded-sm mt-6 text-xs tracking-wide uppercase"
+                  className="w-full bg-gradient-to-r from-accent/90 to-accent/70 hover:from-accent hover:to-accent/80 hover:shadow-lg text-white font-light py-2 rounded-lg mt-6 text-xs tracking-wide uppercase backdrop-blur-md border border-white/20 transform hover:scale-105 transition-all duration-300"
                 >
                   Send Inquiry
                 </Button>
