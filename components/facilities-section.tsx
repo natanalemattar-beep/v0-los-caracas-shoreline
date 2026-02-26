@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
+import { SectionDecoration } from './section-decorations'
 
 export function FacilitiesSection() {
   const [isVisible, setIsVisible] = useState(false)
@@ -47,7 +48,8 @@ export function FacilitiesSection() {
   ]
 
   return (
-    <section id="facilities" className="py-24 md:py-32 bg-background">
+    <section id="facilities" className="py-24 md:py-32 bg-background relative overflow-hidden">
+      <SectionDecoration sectionId="facilities" variant="light" />
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="mb-20">
           <p className="text-xs font-light tracking-widest uppercase text-muted-foreground/60 mb-4">Amenities</p>

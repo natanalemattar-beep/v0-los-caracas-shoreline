@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Users, Baby, Gift } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { SectionDecoration } from './section-decorations'
 
 export function PricingSection() {
   const [isVisible, setIsVisible] = useState(false)
@@ -56,7 +57,8 @@ export function PricingSection() {
   ]
 
   return (
-    <section id="pricing" className="py-24 md:py-32 bg-gradient-to-b from-background to-secondary/20">
+    <section id="pricing" className="py-24 md:py-32 bg-gradient-to-b from-background to-secondary/20 relative overflow-hidden">
+      <SectionDecoration sectionId="pricing" variant="dark" />
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="mb-20">
           <p className="text-xs font-light tracking-widest uppercase text-muted-foreground/60 mb-4">Investment</p>

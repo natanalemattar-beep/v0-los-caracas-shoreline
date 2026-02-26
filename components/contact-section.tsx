@@ -6,6 +6,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Card } from '@/components/ui/card'
 import { Mail, Phone, MapPin } from 'lucide-react'
 import { useState, useEffect } from 'react'
+import { SectionDecoration } from './section-decorations'
 
 export function ContactSection() {
   const [formData, setFormData] = useState({
@@ -62,7 +63,8 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="py-24 md:py-32 bg-gradient-to-br from-secondary/30 to-background">
+    <section id="contact" className="py-24 md:py-32 bg-gradient-to-br from-secondary/30 to-background relative overflow-hidden">
+      <SectionDecoration sectionId="contact" variant="accent" />
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           {/* Left side - Info */}
