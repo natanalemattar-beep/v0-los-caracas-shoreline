@@ -132,10 +132,11 @@
   html {
     scroll-behavior: smooth;
   }
+}
 
+@layer utilities {
   /* Custom soft shadow system - subtle and diffused */
   .shadow-soft {
-    @apply shadow-sm;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
   }
 
@@ -166,6 +167,7 @@
   .dark .shadow-soft-xl {
     box-shadow: 0 15px 50px rgba(0, 0, 0, 0.45) !important;
   }
+}
 
   /* Fade in animations */
   @keyframes fadeIn {
