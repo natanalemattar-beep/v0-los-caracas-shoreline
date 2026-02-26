@@ -13,7 +13,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="bg-gradient-to-b from-background to-secondary/40 border-t border-white/10 backdrop-blur-md">
+    <footer className="bg-gradient-to-b from-background/95 to-background/80 border-t border-white/20 backdrop-blur-md">
       <div className="max-w-6xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           {/* Brand Section */}

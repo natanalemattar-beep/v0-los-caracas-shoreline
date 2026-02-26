@@ -85,13 +85,13 @@ export function Header() {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden pb-4 border-t border-white/10 bg-gradient-to-b from-background/80 to-background/60 backdrop-blur-md animate-fade-in">
+          <div className="md:hidden pb-4 border-t border-white/20 bg-gradient-to-b from-background/90 to-background/75 backdrop-blur-md animate-fade-in">
             <div className="space-y-1 mt-4">
               {navItems.map((item, idx) => (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="block w-full text-left px-4 py-2 rounded-sm text-xs font-light text-muted-foreground hover:text-foreground hover:bg-white/5 transition-all duration-300 tracking-wide uppercase"
+                  className="block w-full text-left px-4 py-2 rounded-sm text-xs font-light text-muted-foreground hover:text-foreground hover:bg-white/15 transition-all duration-300 tracking-wide uppercase"
                   style={{
                     animation: `fadeInDown 0.3s ease-out ${idx * 50}ms backwards`
                   }}

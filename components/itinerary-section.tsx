@@ -55,7 +55,7 @@ export function ItinerarySection() {
         </div>
         <div className="w-px h-14 bg-border/40 my-2"></div>
       </div>
-      <div className="pb-2 flex-1 pt-0.5 group cursor-default hover:bg-white/5 rounded-lg p-3 transition-all duration-300">
+      <div className="pb-2 flex-1 pt-0.5 group cursor-default hover:bg-white/15 rounded-lg p-3 transition-all duration-300">
         <p className="font-light text-muted-foreground/60 text-xs uppercase tracking-widest">{activity.time}</p>
         <h4 className="text-sm font-serif text-foreground mt-2 group-hover:text-accent transition-colors duration-300">{activity.activity}</h4>
         <div className="flex items-center gap-2 mt-2 text-muted-foreground/50 group-hover:text-muted-foreground transition-colors duration-300">

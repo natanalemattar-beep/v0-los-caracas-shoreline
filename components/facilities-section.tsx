@@ -75,7 +75,7 @@ export function FacilitiesSection() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               </div>
-              <div className="bg-white/10 backdrop-blur-md border border-white/10 rounded-lg p-6 shadow-soft group-hover:bg-white/15 group-hover:border-white/20 group-hover:shadow-soft-md transition-all duration-500">
+              <div className="bg-white/20 backdrop-blur-md border border-white/25 rounded-lg p-6 shadow-soft group-hover:bg-white/30 group-hover:border-white/40 group-hover:shadow-soft-md transition-all duration-500">
                 <h3 className="text-xl font-serif text-foreground mb-3 group-hover:text-accent transition-colors duration-300">{facility.title}</h3>
                 <p className="text-sm text-muted-foreground/75 font-light leading-relaxed">{facility.description}</p>
               </div>
