@@ -26,7 +26,7 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-gradient-to-b from-background/80 to-background/60 backdrop-blur-lg border-b border-white/10 shadow-sm">
+    <header className="sticky top-0 z-50 bg-gradient-to-b from-background/95 to-background/70 backdrop-blur-xl border-b border-white/15 shadow-soft-md">
       <nav className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}

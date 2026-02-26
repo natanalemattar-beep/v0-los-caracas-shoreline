@@ -108,7 +108,7 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="bg-white/5 backdrop-blur-sm rounded-lg p-6 border border-white/10 hover:bg-white/10 hover:border-white/15 transition-all duration-300">
+            <div className="bg-white/5 backdrop-blur-sm rounded-lg p-6 border border-white/10 hover:bg-white/10 hover:border-white/15 transition-all duration-300 shadow-soft hover:shadow-soft-md">
               <p className="text-muted-foreground/80 text-sm font-light">
                 <span className="font-serif text-accent">Tip:</span> Groups typically book 2-3 months in advance for optimal date selection.
               </p>
@@ -117,7 +117,7 @@ export function ContactSection() {
 
           {/* Right side - Form */}
           <div className={`transition-all duration-700 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}>
-            <Card className="bg-white/10 backdrop-blur-md border-white/20 p-8 rounded-lg hover:bg-white/15 hover:border-white/30 transition-all duration-300">
+            <Card className="bg-white/10 backdrop-blur-md border-white/20 p-8 rounded-lg hover:bg-white/15 hover:border-white/30 transition-all duration-300 shadow-soft-md hover:shadow-soft-lg">
               {submitSuccess && (
                 <div className="mb-4 p-4 bg-accent/20 border border-accent/30 rounded-lg animate-fade-in">
                   <p className="text-sm text-accent font-light">Thank you! We will contact you soon.</p>

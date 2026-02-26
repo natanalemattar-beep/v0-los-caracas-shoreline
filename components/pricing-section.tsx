@@ -74,8 +74,8 @@ export function PricingSection() {
                 key={index}
                 className={`relative overflow-hidden transition-all duration-700 rounded-lg border ${
                   tier.highlight
-                    ? 'bg-white/10 backdrop-blur-md border-white/30 ring-2 ring-accent/50 md:scale-105 shadow-lg'
-                    : 'bg-white/5 backdrop-blur-sm border-white/10 hover:bg-white/15 hover:border-white/20 hover:shadow-lg'
+                    ? 'bg-white/10 backdrop-blur-md border-white/30 ring-2 ring-accent/50 md:scale-105 shadow-soft-lg'
+                    : 'bg-white/5 backdrop-blur-sm border-white/10 hover:bg-white/15 hover:border-white/20 hover:shadow-soft-md shadow-soft'
                 } ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
                 style={{
                   transitionDelay: isVisible ? `${index * 100}ms` : '0ms'
@@ -124,7 +124,7 @@ export function PricingSection() {
         </div>
 
         {/* Important Info */}
-        <div className="bg-white/10 backdrop-blur-md rounded-lg p-10 lg:p-12 border border-white/20 hover:bg-white/15 hover:border-white/30 transition-all duration-300">
+        <div className="bg-white/10 backdrop-blur-md rounded-lg p-10 lg:p-12 border border-white/20 hover:bg-white/15 hover:border-white/30 transition-all duration-300 shadow-soft-md hover:shadow-soft-lg">
           <h3 className="text-lg font-serif text-foreground mb-8">Key Details</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="space-y-2">
